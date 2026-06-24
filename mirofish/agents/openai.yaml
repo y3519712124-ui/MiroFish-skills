@@ -1,0 +1,4 @@
+﻿interface:
+  display_name: "MiroFish"
+  short_description: "Run MiroFish-style multi-agent prediction workflows"
+  default_prompt: "Use $mirofish to turn seed material into a graph-backed multi-agent prediction workflow."

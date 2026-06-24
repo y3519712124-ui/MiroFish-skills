@@ -1,0 +1,17 @@
+# Local drafts and generated previews
+mirofish-skills-github-social.png
+mirofish-skills-readme-banner.png
+mirofish-skills-github-social-v2.png
+mirofish-skills-readme-banner-v2.png
+mirofish-banner.html
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
