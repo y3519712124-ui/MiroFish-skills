@@ -8,9 +8,10 @@ Primary entrypoint:
 
 Execution references:
 
-- `../references/runtime-contract.md`
+- `../references/offline-playbook.md`
 - `../references/worked-example.md`
-- `../references/execution-playbook.md`
+- `../references/runtime-contract.md` only for live backend execution
+- `../references/execution-playbook.md` only when the backend path is requested
 
 Knowledge references:
 
@@ -21,5 +22,5 @@ Knowledge references:
 Invocation prompt:
 
 ```text
-Load the MiroFish skill from this folder. Follow SKILL.md as the main instruction file and consult references/ as needed. Use it to perform MiroFish-style multi-agent prediction from seed material.
+Load the MiroFish skill from this folder. Follow SKILL.md as the main instruction file and consult references/ as needed. Use the offline prediction workflow by default.
 ```

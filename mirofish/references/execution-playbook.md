@@ -1,5 +1,7 @@
 # MiroFish Execution Playbook
 
+Use this file only when the user explicitly wants live execution against a running MiroFish backend. For normal skill use without a backend, use `offline-playbook.md` instead.
+
 ## One-pass flow
 
 1. `POST /api/graph/ontology/generate`

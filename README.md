@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <em>Turn seed material into ontology, graph memory, social simulation, forecast report, and agent interviews.</em>
+  <em>Turn seed material into ontology, simulation planning, forecast reports, and agent interviews without requiring the original backend.</em>
 </p>
 
 <p align="center">
@@ -26,12 +26,12 @@
 
 ## Overview
 
-MiroFish Skills distills the operating pattern of [666ghj/MiroFish](https://github.com/666ghj/MiroFish) into a portable AI-agent skill. It is not a deployment guide for the original project. It teaches an agent how to reproduce the project's core workflow: build a structured scenario from seed material, turn it into an ontology and graph, run a multi-agent prediction loop, generate a forecast report, and interrogate simulated agents for weak signals.
+MiroFish Skills distills the operating pattern of [666ghj/MiroFish](https://github.com/666ghj/MiroFish) into a portable AI-agent skill. It is not a deployment guide for the original project and does not require the MiroFish backend. It teaches an agent how to reproduce the project's core reasoning pattern: build a structured scenario from seed material, turn it into an ontology, design a multi-agent simulation plan, generate a forecast report, and interrogate simulated agents for weak signals.
 
 Use it when you want an AI agent to reason in the style of a parallel-world prediction engine:
 
 ```text
-Seed material -> Ontology -> Graph -> Simulation -> Report -> Interviews
+Seed material -> Ontology -> Simulation Plan -> Report -> Interviews
 ```
 
 ## Vision
@@ -44,12 +44,12 @@ This repository packages that behavior for agent ecosystems that can consume loc
 
 - Scenario extraction from seed material
 - Ontology and relationship design
-- Graph-backed simulation planning
+- Offline simulation planning
 - Agent profile and memory assumptions
 - Forecast report structure
 - Prediction-chain quality gates
 - Interview prompts for simulated agents
-- Runtime contracts for a live MiroFish-compatible backend
+- Optional runtime contracts for a live MiroFish-compatible backend
 - Adapter notes for Codex, Claude Code, OpenClaw, and Hermes
 
 ## Quick Start
@@ -67,6 +67,8 @@ For Claude Code:
 ```text
 Use the MiroFish skill in this folder. Read mirofish/SKILL.md first, then consult mirofish/agents/claude-code.md.
 ```
+
+If a prompt asks for live backend behavior, treat it as an explicit advanced path; otherwise stay on the offline workflow.
 
 For OpenClaw:
 
@@ -86,8 +88,8 @@ Use this MiroFish skill package. Start with mirofish/SKILL.md and load only rele
 flowchart LR
   A["Seed material"] --> B["Scenario extraction"]
   B --> C["Ontology"]
-  C --> D["Graph memory"]
-  D --> E["Simulation design"]
+  C --> D["Simulation plan"]
+  D --> E["Agent incentives"]
   E --> F["Agent interactions"]
   F --> G["Forecast report"]
   G --> H["Agent interviews"]
@@ -113,6 +115,7 @@ flowchart LR
 |   `-- references/
 |       |-- api-surface.md
 |       |-- execution-playbook.md
+|       |-- offline-playbook.md
 |       |-- output-patterns.md
 |       |-- repo-map.md
 |       |-- runtime-contract.md
@@ -125,8 +128,8 @@ flowchart LR
 
 | Mode | Use When | Main Files |
 | --- | --- | --- |
-| Offline reasoning | You only need a prediction brief or simulation plan | `SKILL.md`, `output-patterns.md` |
-| Full workflow planning | You need ontology, graph, report, and interview design | `SKILL.md`, `workflow-map.md`, `worked-example.md` |
+| Offline reasoning | You only need a prediction brief or simulation plan | `SKILL.md`, `offline-playbook.md`, `output-patterns.md` |
+| Full workflow planning | You need ontology, report, and interview design without a backend | `SKILL.md`, `offline-playbook.md`, `worked-example.md` |
 | Live backend execution | You have a MiroFish-compatible backend available | `runtime-contract.md`, `api-surface.md`, `execution-playbook.md` |
 | Cross-agent packaging | You want to use the same skill in several agent runtimes | `agents/*`, `SKILL.md`, `references/*` |
 

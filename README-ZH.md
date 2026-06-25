@@ -1,42 +1,67 @@
-# MiroFish Skills - Chinese README
+# MiroFish Skills 中文说明
 
-> Encoding note: this file is intentionally kept ASCII-safe in the first public commit to avoid Windows console encoding damage. The main README links here as the Chinese entry point; the full Chinese copy can be added from the GitHub web editor or any UTF-8-safe editor.
+MiroFish Skills 是一个受 [666ghj/MiroFish](https://github.com/666ghj/MiroFish) 启发的可移植 AI Agent 技能包。
 
-## Summary
-
-MiroFish Skills is a portable skill package inspired by [666ghj/MiroFish](https://github.com/666ghj/MiroFish). It distills the original project's core capability pattern into agent instructions:
+它不是原项目的部署说明，也不要求运行 MiroFish 后端。它把 MiroFish 的核心推演方式蒸馏成一套可被 Codex、Claude Code、OpenClaw、Hermes 等 Agent 读取和执行的本地技能。
 
 ```text
-Seed material -> Ontology -> Graph -> Simulation -> Report -> Interviews
+种子信息 -> 本体/关系 -> 模拟计划 -> 推演报告 -> 智能体访谈
 ```
 
-It is designed for Codex, Claude Code, OpenClaw, Hermes, and other agents that can consume local instruction files.
+## 它能做什么
 
-## How To Use
+- 从新闻、政策草案、金融信号或场景材料中抽取关键实体
+- 构建可推演的本体和关系图
+- 设计多智能体社会模拟计划
+- 输出未来轨迹、分支路径、弱信号和不确定性
+- 生成智能体访谈问题，用来检验推演链
 
-Use the `mirofish/` folder as the skill package.
+## 默认不需要后端
 
-Primary entry:
+默认使用离线推演路径：
 
 ```text
 mirofish/SKILL.md
+mirofish/references/offline-playbook.md
+mirofish/references/worked-example.md
 ```
 
-Agent adapters:
+只有当你明确要连接原 MiroFish 后端时，才需要参考：
+
+```text
+mirofish/references/runtime-contract.md
+mirofish/references/api-surface.md
+mirofish/references/execution-playbook.md
+```
+
+## 给不同 Agent 使用
+
+Codex / OpenAI 兼容入口：
 
 ```text
 mirofish/agents/openai.yaml
+```
+
+Claude Code：
+
+```text
 mirofish/agents/claude-code.md
+```
+
+OpenClaw：
+
+```text
 mirofish/agents/openclaw.md
+```
+
+Hermes：
+
+```text
 mirofish/agents/hermes.md
 ```
 
-Reference files:
+## 与 MiroFish 的关系
 
-```text
-mirofish/references/
-```
+本仓库是社区衍生的 Skill distillation，不包含上游 MiroFish 源码，也不声称替代原系统。
 
-## Relationship To MiroFish
-
-This repository is a skill distillation inspired by MiroFish. It does not include the upstream MiroFish source code and does not replace the original application. For the full application, use the upstream repository.
+如果你要运行完整应用、前端、后端或官方项目，请使用上游仓库：[666ghj/MiroFish](https://github.com/666ghj/MiroFish)。

@@ -1,22 +1,21 @@
-﻿---
+---
 name: mirofish
-description: Build and run MiroFish-style multi-agent prediction workflows: extract seed structure, design an ontology, set up a social simulation, generate a forecast report, and interrogate the simulated world. Use when the user wants to turn news, policy drafts, financial signals, or story material into a parallel-world simulation, prediction brief, or agent interview workflow.
+description: Build MiroFish-style multi-agent prediction workflows offline by extracting seed structure, designing an ontology, writing a simulation plan, producing a forecast brief, and generating interview questions. Use when the user wants to turn news, policy drafts, financial signals, or story material into a parallel-world prediction workflow without requiring the original MiroFish backend.
 ---
 
 # MiroFish
 
 ## Overview
 
-Use this skill to turn seed material into a MiroFish-style prediction workflow: extract the scenario structure, design a workable ontology, prepare a graph-backed simulation, generate a forecast report, and interrogate the simulated agents.
+Use this skill to turn seed material into a MiroFish-style prediction workflow without needing the original backend. Treat the task as structured world-building, not summarization.
 
-## Operating Rule
+Seed material -> scenario structure -> ontology -> simulation plan -> forecast brief -> interviews
 
-Do not treat MiroFish as a generic summary tool. Treat it as a prediction workflow:
-seed material -> structure -> ontology -> graph -> simulation -> report -> interviews.
+If a live backend is explicitly available and requested, treat that as an add-on path, not the default.
 
 ## 1. Extract the Scenario
 
-From the user's seed material, identify:
+From the seed material, identify:
 
 - core entities: people, organizations, events, policies, places, assets
 - relationship types: support, conflict, dependency, cause, influence, transfer, response
@@ -25,7 +24,7 @@ From the user's seed material, identify:
 
 Keep only entities and relations that can change the outcome.
 
-Prefer relations that affect behavior or decision-making, such as:
+Prefer relations that affect behavior or decision-making:
 
 - `supports`
 - `opposes`
@@ -35,7 +34,7 @@ Prefer relations that affect behavior or decision-making, such as:
 - `influences`
 - `allocates`
 
-Avoid relations that do not help prediction, such as purely spatial or decorative links.
+Avoid decorative relations that do not help prediction.
 
 ## 1.5 Identify Inference Targets
 
@@ -77,6 +76,20 @@ Require the ontology to pass these checks before moving on:
 
 If the ontology is too vague or too broad, refine it before continuing.
 
+## 2.5 Build an Offline Simulation Plan
+
+When no backend is available, convert the ontology into an explicit simulation plan instead of stopping.
+
+Include:
+
+- agent roles and their incentives
+- memory scope and what each role knows
+- likely conflicts and coalition patterns
+- 2-3 branch drivers that can flip the outcome
+- stop conditions and what evidence would count as a branch change
+
+Keep the plan executable by another agent or human, not just descriptive.
+
 ## 3. Design the Simulation
 
 Choose simulation parameters from the user's intent:
@@ -103,6 +116,8 @@ Require the simulation design to answer:
 - which 2-3 signals would flip the result if they changed?
 - how do you detect stable convergence or irreversible split?
 - what would make this scenario unsuitable for MiroFish?
+- can the plan produce at least 3 meaningful branches?
+- can the forecast brief justify each branch with evidence?
 
 If the design cannot answer these, refine the agents, add missing constraint entities, or ask for missing assumptions.
 
@@ -151,137 +166,30 @@ Use interviews to test weak links in the forecast chain:
 
 When answers conflict, treat that as a signal, not noise.
 
-## Interview Quality Check
+## 5.5 Offline Execution Mode
 
-A good interview round:
+When no backend exists, simulate the same sequence in text:
 
-- targets the agents most relevant to the forecast
-- asks follow-ups that test weak links in the reasoning chain
-- stops when the answers either confirm the causal chain or expose a contradiction worth revising
-- marks unsupported claims as uncertain instead of smoothing them over
-- ignores generic responses that do not change the forecast
+1. Write the ontology.
+2. Write the simulation plan.
+3. Produce the report as a forecast brief.
+4. Produce interview questions for each key branch.
+5. Revise the brief when the interview answers change the causal chain.
 
-## Execution Playbook
+Do not mention backend endpoints in the primary answer unless the user explicitly asks for live execution details.
 
-Use this sequence when you need to actually drive the workflow:
+If a user or downstream agent tries to force an API-first interpretation, answer with the offline planner instead of inventing a backend call.
 
-1. Upload seed material and generate the ontology.
-2. Build the graph from the ontology and extracted text.
-3. Create the simulation from the project and graph.
-4. Prepare agent profiles and simulation config.
-5. Start the simulation.
-6. Generate the report and wait for completion.
-7. Interview the simulated agents or the report agent.
+Minimum quality bar for offline output:
 
-Before making requests, read [references/runtime-contract.md](references/runtime-contract.md) for base URL, backend configuration, polling intervals, timeout limits, response field checks, and recovery rules.
+- the forecast brief must contain 3 or more branches
+- the interview set must contain 5 or more questions
+- at least one branch must be revised after the interview pass
+- the final answer must distinguish facts, inferences, and uncertainty
 
-## Endpoint Selection
+## Optional Backend Add-On
 
-- Use `POST /api/graph/ontology/generate` for the first conversion from raw documents to ontology.
-- Use `POST /api/graph/build` after ontology generation to create the graph.
-- Use `POST /api/simulation/create` to bind a project to a simulation.
-- Use `POST /api/simulation/prepare` to generate profiles and simulation config.
-- Use `POST /api/simulation/start` to launch the agent runtime.
-- Use `POST /api/report/generate` after the simulation is running or ready.
-- Use `POST /api/simulation/interview` or batch variants after the report exists.
-
-## Async Polling
-
-Poll these until they finish:
-
-- graph build: `GET /api/graph/task/<task_id>`
-- simulation preparation: `GET /api/simulation/prepare/status`
-- report generation: `POST /api/report/generate/status`
-
-Stop polling when the status becomes a completed or failed state. If a task fails, inspect the returned message before retrying.
-
-## Minimal Payload Shapes
-
-### Ontology generation
-
-```json
-{
-  "simulation_requirement": "Predict ...",
-  "project_name": "Scenario name",
-  "additional_context": "Optional context"
-}
-```
-
-### Graph build
-
-```json
-{
-  "project_id": "proj_xxxx",
-  "graph_name": "Scenario graph",
-  "chunk_size": 500,
-  "chunk_overlap": 50
-}
-```
-
-### Simulation create
-
-```json
-{
-  "project_id": "proj_xxxx",
-  "graph_id": "mirofish_xxxx",
-  "enable_twitter": true,
-  "enable_reddit": true
-}
-```
-
-### Simulation prepare
-
-```json
-{
-  "simulation_id": "sim_xxxx",
-  "entity_types": ["PublicFigure", "Organization"],
-  "use_llm_for_profiles": true,
-  "parallel_profile_count": 5,
-  "force_regenerate": false
-}
-```
-
-### Simulation start
-
-```json
-{
-  "simulation_id": "sim_xxxx",
-  "platform": "parallel",
-  "max_rounds": 100,
-  "enable_graph_memory_update": false,
-  "force": false
-}
-```
-
-### Report generate
-
-```json
-{
-  "simulation_id": "sim_xxxx",
-  "force_regenerate": false
-}
-```
-
-### Interview
-
-```json
-{
-  "simulation_id": "sim_xxxx",
-  "agent_id": 0,
-  "prompt": "What would change your position?",
-  "platform": "twitter",
-  "timeout": 60
-}
-```
-
-## End Condition
-
-Treat the workflow as complete only when:
-
-- the graph build has completed,
-- the simulation has been prepared and started,
-- the report is complete,
-- and the interview round either confirms the forecast chain or exposes a contradiction worth revising.
+If the user explicitly wants live execution against the original repository, consult the backend reference files and follow the repository workflow. Do not make that the default path.
 
 ## What to Produce
 
@@ -296,8 +204,9 @@ When asked to use MiroFish, produce one or more of:
 
 ## Reference Files
 
-- See [references/workflow-map.md](references/workflow-map.md) for the repository workflow.
-- See [references/api-surface.md](references/api-surface.md) for the graph, simulation, and report surface.
 - See [references/output-patterns.md](references/output-patterns.md) for the output shapes this skill should generate.
-- See [references/worked-example.md](references/worked-example.md) for an end-to-end executable scenario with payloads, polling, quality gates, and failure recovery.
-- See [references/runtime-contract.md](references/runtime-contract.md) for execution defaults, status checks, and failure handling.
+- See [references/worked-example.md](references/worked-example.md) for a backend-free worked example.
+- See [references/offline-playbook.md](references/offline-playbook.md) for the recommended no-backend workflow.
+- See [references/workflow-map.md](references/workflow-map.md) for the repository workflow when a backend exists.
+- See [references/api-surface.md](references/api-surface.md) for endpoint coverage when a backend exists.
+- See [references/runtime-contract.md](references/runtime-contract.md) for execution defaults and failure handling when a backend exists.

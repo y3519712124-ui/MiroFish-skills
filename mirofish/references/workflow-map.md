@@ -2,7 +2,9 @@
 
 ## Distilled workflow
 
-Seed material -> ontology -> graph -> simulation prep -> simulation run -> report -> interviews
+Seed material -> ontology -> simulation plan -> forecast report -> interviews
+
+Use this offline path by default. The repository-backed stages below are only for live backend execution.
 
 ## Repository-backed stages
 
